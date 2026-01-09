@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ศูนย์การเรียนรู้ออนไลน์ Digital Literracy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+       body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(
+        -45deg,
+        #667eea,   /* น้ำเงิน */
+        #764ba2,   /* ม่วง */
+        #89f7fe,   /* ฟ้าอ่อน */
+        #66a6ff,   /* ฟ้า */
+        #43e97b,   /* เขียว */
+        #38f9d7,   /* เขียวฟ้า */
+        #f7971e,   /* ส้ม */
+        #fbc2eb,   /* ชมพูอ่อน */
+        #a18cd1,   /* ม่วงอ่อน */
+        #ff9a9e    /* ชมพู */
+    );
+    background-size: 600% 600%;
+    animation: gradientBG 25s ease infinite;
+    min-height: 100vh;
+    padding: 20px;
+}
+ห
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .topic-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .topic-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .topic-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-right: 15px;
+        }
+
+        .topic-title {
+            flex: 1;
+        }
+
+        .topic-title h2 {
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+
+        .topic-title .subtitle {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .content-section {
+            margin-top: 20px;
+        }
+
+        .qr-placeholder {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            color: white;
+            font-size: 14px;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            color: white;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .video-placeholder:hover {
+            opacity: 0.9;
+        }
+
+        .play-button {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #555;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        .learn-more {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: transform 0.3s ease;
+        }
+
+        .learn-more:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+		/* ===== สีตามอิโมจิ ===== */
+.t1 .topic-icon,.t1 .video-placeholder{background:linear-gradient(135deg,#4facfe,#00f2fe);}
+.t2 .topic-icon,.t2 .video-placeholder{background:linear-gradient(135deg,#43e97b,#38f9d7);}
+.t3 .topic-icon,.t3 .video-placeholder{background:linear-gradient(135deg,#667eea,#764ba2);}
+.t4 .topic-icon,.t4 .video-placeholder{background:linear-gradient(135deg,#f7971e,#ffd200);}
+.t5 .topic-icon,.t5 .video-placeholder{background:linear-gradient(135deg,#11998e,#38ef7d);}
+.t6 .topic-icon,.t6 .video-placeholder{background:linear-gradient(135deg,#f857a6,#ff5858);}
+.t7 .topic-icon,.t7 .video-placeholder{background:linear-gradient(135deg,#a18cd1,#fbc2eb);}
+.t8 .topic-icon,.t8 .video-placeholder{background:linear-gradient(135deg,#56ccf2,#2f80ed);}
+.t9 .topic-icon,.t9 .video-placeholder{background:linear-gradient(135deg,#232526,#414345);}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+		.topics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 20px;
+}
+
+@media (max-width: 900px) {
+    .topics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .topics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 ศูนย์การเรียนรู้ออนไลน์ Digital Literracy 🎓</h1>
+            <p>เรียนรู้ได้ทุกที่ทุกเวลา พร้อมเนื้อหาทักษะความเข้าใจและใช้เทคโนโลยีดิจิทัล 9 ด้าน</p>
+        </header>
+
+        <div class="topics-grid">
+           <!-- Topic 1 -->
+            <div class="topic-card t1">
+
+                <div class="topic-header">
+                    <div class="topic-icon">🖥️</div>
+                    <div class="topic-title">
+                        <h2>ด้านที่ 1: การใช้งานคอมพิวเตอร์</h2>
+                        <div class="subtitle">computer use</div>
+                    </div>
+                </div>
+                <div class="content-section">
+                    <br><center><img src="รูป/1.png" alt="">
+</center></br>
+                    <a href="https://www.youtube.com/watch?v=zVYQSGEvAuI" target="_blank" class="video-link">
+    <div class="video-placeholder">
+        <div class="play-button">▶</div>
+        <div>คลิกเพื่อดูวิดีโอบน YouTube (03:52)</div>
+    </div>
+</a>
+                    <div class="description">
+                        เรียนรู้พื้นฐานการใช้งานคอมพิวเตอร์
+                    </div>
+                </div>
+            </div>
+            <!-- Topic 2 -->
+            <div class="topic-card t2">
+
+                <div class="topic-header">
+                    <div class="topic-icon">🌐</div>
+                    <div class="topic-title">
+                        <h2>ด้านที่ 2: การใช้อินเทอร์เน็ต</h2>
+                        <div class="subtitle">Internet use</div>
+                    </div>
+                </div>
+                <div class="content-section">
+                    <br><center><img src="รูป/2.png" alt="">
+</center></br>
+                    <a href="https://www.youtube.com/watch?v=HnPewDtCi4E" target="_blank" class="video-link">
+    <div class="video-placeholder">
+        <div class="play-button">▶</div>
+        <div>คลิกเพื่อดูวิดีโอบน YouTube (01:00)</div>
+    </div>
+</a>
+                    <div class="description">
+                        เรียนรู้พื้นฐานการใช้อินเทอร์เน็ต
+                    </div>
+                </div>
+            </div>
+            <!-- Topic 3 -->
+            <div class="topic-card t3">
+
+                <div class="topic-header">
+                    <div class="topic-icon">🔐</div>
+                    <div class="topic-title">
+                        <h2>ด้านที่ 3: การใช้งานเพื่อความมั่นคงปลอดภัย</h2>
+                        <div class="subtitle">For security purposes</div>
+                    </div>
+                </div>
+                <div class="content-section">
+                    <center><img src="รูป/3.png" alt="">
+</center>
+                    <a href="https://www.youtube.com/watch?v=imIgBStP38M" target="_blank" class="video-link">
+    <div class="video-placeholder">
+        <div class="play-button">▶</div>
+        <div>คลิกเพื่อดูวิดีโอบน YouTube (18:39)</div>
+    </div>
+</a>
+                    <div class="description">
+                        เรียนรู้การใช้งานเพื่อความมั่นคงปลอดภัย
+                    </div>
+                </div>
+            </div>
+            <!-- Topic 4 -->
+            <div class="topic-card t4">
+
+                <div class="topic-header">
+                    <div class="topic-icon">📝</div>
+                    <div class="topic-title">
+                        <h2>ด้านที่ 4: การใช้โปรแกรมประมวลผลคำ</h2>
+                        <div class="subtitle">Using a word processor</div>
+                    </div>
+                </div>
+                <div class="content-section">
+                    <center><img src="รูป/4.png" alt="">
+</center>
+                    <a href="https://www.youtube.com/watch?v=NJRs-skSXWY" target="_blank" class="video-link">
+    <div class="video-placeholder">
+        <div class="play-button">▶</div>
+        <div>คลิกเพื่อดูวิดีโอบน YouTube (04:08)</div>
+    </div>
+</a>
+                    <div class="description">
+                        เรียนรู้การใช้โปรแกรมประมวลผลคำ
+                    </div>
+                </div>
+            </div>
+            <!-- Topic 5 -->
+            <div class="topic-card t5">
+
+                <div class="topic-header">
+                    <div class="topic-icon">📊</div>
+                    <div class="topic-title">
+                        <h2>ด้านที่ 5: การใช้โปรแกรมตารางคำนวณ</h2>
+                        <div class="subtitle">Using spreadsheet programs</div>
+                    </div>
+                </div>
+                <div class="content-section">
+                    <center><img src="รูป/5.png" alt="">
+</center>
+                    <a href="https://www.youtube.com/watch?v=LfuIFKjCFjk" target="_blank" class="video-link">
+    <div class="video-placeholder">
+        <div class="play-button">▶</div>
+        <div>คลิกเพื่อดูวิดีโอบน YouTube (35:44)</div>
+    </div>
+</a>
+                    <div class="description">
+                        เรียนรู้การใช้โปรแกรมตารางคำนวณ
+                    </div>
+                </div>
+            </div>
+            <!-- Topic 6 -->
+            <div class="topic-card t6">
+
+                <div class="topic-header">
+                    <div class="topic-icon">📽️</div>
+                    <div class="topic-title">
+                        <h2>ด้านที่ 6: การใช้โปรแกรมการนำเสนอ</h2>
+                        <div class="subtitle">Using a presentation program</div>
+                    </div>
+                </div>
+                <div class="content-section">
+                    <center><img src="รูป/6.png" alt="">
+</center>
+                    <a href="https://www.youtube.com/watch?v=R2Cq6iMQewg" target="_blank" class="video-link">
+    <div class="video-placeholder">
+        <div class="play-button">▶</div>
+        <div>คลิกเพื่อดูวิดีโอบน YouTube (23:01)</div>
+    </div>
+</a>
+                    <div class="description">
+                        เรียนรู้การใช้โปรแกรมการนำเสนอ
+                    </div>
+                </div>
+            </div>
+            <!-- Topic 7 -->
+            <div class="topic-card t7">
+
+                <div class="topic-header">
+                    <div class="topic-icon">🎬</div>
+                    <div class="topic-title">
+                        <h2>ด้านที่ 7: การใช้โปรแกรมสร้างสื่อดิจิทัล</h2>
+                        <div class="subtitle">Using digital media creation software</div>
+                    </div>
+                </div>
+                <div class="content-section">
+                    <center><img src="รูป/7.png" alt="">
+</center>
+                    <a href="https://www.youtube.com/watch?v=_Py30F_NcU8" target="_blank" class="video-link">
+    <div class="video-placeholder">
+        <div class="play-button">▶</div>
+        <div>คลิกเพื่อดูวิดีโอบน YouTube (09:43)</div>
+    </div>
+</a>
+                    <div class="description">
+                        เรียนรู้การใช้โปรแกรมสร้างสื่อดิจิทัล
+                    </div>
+                </div>
+            </div>
+            <!-- Topic 8 -->
+            <div class="topic-card t8">
+
+                <div class="topic-header">
+                    <div class="topic-icon">🤝</div>
+                    <div class="topic-title">
+                        <h2>ด้านที่ 8: การทำงานร่วมกันแบบออนไลน์</h2>
+                        <div class="subtitle">online collaboration</div>
+                    </div>
+                </div>
+                <div class="content-section">
+                    <center><img src="รูป/8.png" alt="">
+</center>
+                    <a href="https://www.youtube.com/watch?v=JZu1UXdUhsE" target="_blank" class="video-link">
+    <div class="video-placeholder">
+        <div class="play-button">▶</div>
+        <div>คลิกเพื่อดูวิดีโอบน YouTube (17:40)</div>
+    </div>
+</a>
+                    <div class="description">
+                        เรียนรู้การทำงานร่วมกันแบบออนไลน์
+                    </div>
+                </div>
+            </div>
+			<!-- Topic 9 -->
+            <div class="topic-card t9">
+
+                <div class="topic-header">
+                    <div class="topic-icon">🔒</div>
+                    <div class="topic-title">
+                        <h2>ด้านที่ 9: การใช้ดิจิทัลเพื่อความมั่นคงและปลอดภัย</h2>
+                        <div class="subtitle">Using digital technology for security and safety</div>
+                    </div>
+                </div>
+                <div class="content-section">
+                    <center><img src="รูป/9.png" alt="">
+</center>
+                    <a href="https://www.youtube.com/watch?v=Be9dzpjBWy4" target="_blank" class="video-link">
+    <div class="video-placeholder">
+        <div class="play-button">▶</div>
+        <div>คลิกเพื่อดูวิดีโอบน YouTube (03:27)</div>
+    </div>
+</a>
+                    <div class="description">
+                        เรียนรู้การใช้ดิจิทัลเพื่อความมั่นคงและปลอดภัย
+                    </div>
+                </div>
+            </div>
+	</div>
+</body>
+</html>
